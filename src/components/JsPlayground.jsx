@@ -18,7 +18,8 @@ export default function JsPlayground({
   initialHtml = '',
   hasDomPreview = false,
   domPreviewHeight = 'h-36',
-  presets = []
+  presets = [],
+  preludeJs = ''
 }) {
   const [jsCode, setJsCode] = useState(initialJs);
   const [htmlCode, setHtmlCode] = useState(initialHtml);
@@ -102,9 +103,14 @@ export default function JsPlayground({
           emit('error', [msg + (line ? ' (line ' + line + ')' : '')]);
           return true;
         };
+        window.addEventListener('unhandledrejection', function(e) {
+          const reason = e.reason;
+          emit('error', [reason && reason.message ? reason.name + ': ' + reason.message : String(reason)]);
+        });
       })();
     </script>
     <script>
+      ${preludeJs}
       try {
         ${safeJs}
       } catch (err) {
@@ -113,7 +119,7 @@ export default function JsPlayground({
     </script>
   </body>
 </html>`;
-  }, []);
+  }, [preludeJs]);
 
   const executeCode = useCallback(
     (codeToRun = jsCode, htmlToRun = htmlCode) => {

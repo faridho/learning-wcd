@@ -6,6 +6,8 @@ import {
   Smartphone, 
   FileCode2,
   MousePointerClick,
+  ClipboardList,
+  Globe,
   Trophy, 
   BookOpen, 
   Sparkles 
@@ -23,7 +25,9 @@ export default function Header({
     { id: 'mediaquery', label: '4. Media Query', icon: Smartphone, color: 'text-pink-600', activeBg: 'bg-pink-50 text-pink-800 border-pink-300' },
     { id: 'js', label: '5. Javascript', icon: FileCode2, color: 'text-amber-600', activeBg: 'bg-amber-50 text-amber-800 border-amber-300' },
     { id: 'domevents', label: '6. DOM & Events', icon: MousePointerClick, color: 'text-cyan-600', activeBg: 'bg-cyan-50 text-cyan-800 border-cyan-300' },
-    { id: 'challenges', label: '7. Tantangan & Kuis', icon: Trophy, color: 'text-violet-600', activeBg: 'bg-violet-50 text-violet-800 border-violet-300' },
+    { id: 'htmlforms', label: '7. HTML Forms', icon: ClipboardList, color: 'text-teal-600', activeBg: 'bg-teal-50 text-teal-800 border-teal-300' },
+    { id: 'fetchjson', label: '8. Fetch & JSON', icon: Globe, color: 'text-blue-600', activeBg: 'bg-blue-50 text-blue-800 border-blue-300' },
+    { id: 'challenges', label: '9. Tantangan & Kuis', icon: Trophy, color: 'text-violet-600', activeBg: 'bg-violet-50 text-violet-800 border-violet-300' },
   ];
 
   return (
@@ -39,7 +43,7 @@ export default function Header({
             <div>
               <div className="flex items-center gap-2">
                 <span className="font-extrabold text-lg tracking-tight text-slate-900">
-                  CSS Modern Lab
+                  Web Client Development
                 </span>
                 <span className="hidden sm:inline-block px-2 py-0.5 text-xs font-semibold rounded-full bg-indigo-100 text-indigo-700 border border-indigo-200">
                   Full Screen
